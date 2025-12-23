@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repuestos para Motos | RespuestosWeb</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/particulasfondo.css">
+    <link rel="stylesheet" href="css/repuestos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <!-- Menú de navegación -->
+            <div class="navbar-logo">
+                <a href="index.html" class="logo-link">
+                    <span class="logo-icon">⚙️</span>
+                    <span class="logo-text">RespuestosWeb</span>
+                </a>
+            </div>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="repuestos.html" class="nav-link active">Respuestos</a></li>
+                <li><a href="accesorios.html" class="nav-link">Accesorios</a></li>
+                <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+            </ul>
+            <!-- Botones de acción -->
+            <div class="navbar-actions" id="navbarActions">
+                <!-- Carrito de compras -->
+                <div class="cart-icon-container">
+                    <a href="carrito.html" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                </div>
+                
+                <!-- Esto se mostrará cuando NO haya sesión iniciada -->
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-login" onclick="window.location.href='sesion.html'">Iniciar Sesión</button>
+                    <button class="btn btn-signup" onclick="window.location.href='registro.html'">Registrarse</button>
+                </div>
+                <!-- Esto se mostrará cuando HAYA sesión iniciada -->
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span class="user-name" id="userName"></span>
+                    <button class="btn btn-logout" id="btnLogout">
+                        <span class="logout-icon">🚪</span>
+                        Exit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="repuestos-container">
+        <!-- Filtros por marca -->
+        <section class="marca-filters">
+            <h2>Selecciona la Marca de tu Moto</h2>
+            <div class="filters-container">
+                <button class="filter-btn active" data-marca="all">Todos</button>
+                <button class="filter-btn" data-marca="bmw">BMW</button>
+                <button class="filter-btn" data-marca="honda">Honda</button>
+                <button class="filter-btn" data-marca="yamaha">Yamaha</button>
+                <button class="filter-btn" data-marca="suzuki">Suzuki</button>
+                <button class="filter-btn" data-marca="kawasaki">Kawasaki</button>
+                <button class="filter-btn" data-marca="ducati">Ducati</button>
+                <button class="filter-btn" data-marca="ktm">KTM</button>
+            </div>
+        </section>
+
+        <!-- Productos BMW -->
+        <section class="marca-section active" id="bmw">
+            <h2 class="marca-title">
+                <i class="fas fa-motorcycle"></i>
+                Repuestos para BMW
+            </h2>
+            <div class="productos-grid">
+                
+                <!-- Motor -->
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Kit de Embrague BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Kit de Embrague BMW R1250GS</h3>
+                        <p class="producto-descripcion">Kit completo de embrague para modelos R1250GS, incluye discos, placas y resortes.</p>
+                        <div class="producto-precio">$189.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw001">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAzAMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAACAwABBAUGB//EAEEQAAIBAwEFBQQGCAQHAAAAAAECAAMEESEFEjFBYRMiMlFxBhRCgVJicpHB8CMzQ6Gx0eHxFSREkgc0U2NzgtL/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAQIDBAX/xAAgEQEBAQEAAgICAwAAAAAAAAAAAQIRAzESIQQiMlFx/9oADAMBAAIRAxEAPwDvqI1VkVIxVlFBYwCWBDECgMQgIQWGFgAEzC7DrGqMQ8wM/YdZDRxwj9TLCwM25GpTjQo8oW7jhAoKAIS8ZW6TCCY5ygwZZMHAEpiJANTGJlfpHufKKYQEEQCI1gIBEvQoiARHEQCsgWRAZY0rFsIUphAIjSIsjWBrQRyqIkAxi6Qhq08xi0YoZ84YJ84DlpQwgEQrt5xgdoDAsvdHlADmFvQLA6S5QaTMC4QEHMveMA8SxALhRqYiteqg7gyfOZ1uZ9rJb6aWwOJxOZd39RMrb0VY5xvVG3VH3AkxVe8d/EcE8hMbVs5xw4HX8Z5fJ+Rz+Ltjxf2zVtubRt3bt7EOmdBQcFvuIl0PauzuGYJ4kbDodGU8+kqsFZDv7pXmToP5mef25s1KtIXHaCiVXdp1n4Ux9RBz9Zyx+XqXmvTpfBnn09xbXVC7QvQcMBxHMesYRPk42jtDY96lamWpVMFlpVcBnQc2Xlnyn0nYm1rfbOz0u7bQHR0JyVbyM+hnU1Ox5tSy8raRAIjJRErJTCLIjiIBWAphFlZoIgEQpwWMCwVjVXMItVhBRLVYWIFbsMeksCEFgCAPKXiEFkxAHEvEp6iIO8flMlW9HhpzGvJnPtZm1rLBfERM1S8AJCjWYqtRmGpyfITO1RvhGg0ODgfMzy7/ACb6jvnwtVSuzEgsdNcCZmrEjTh550iWcAHVd3zYYUfzinq9wuSFAH6yp+Anm1u327zMNepgFicDqMD7ucz1avd3gQFHF30HyEzvcgDtQ4SmP21bn6Dn+dZz69+u4a9PdSmD/wA3c8P/AFXn8vvmJLWucbq12qqKu8FX/q1ef2V5zm3lz2bBnepSepond37l/sp8HziKlZxi433tqbf627XNZ+lKn8P3Q0RKALqalpTq6GtU791cen0ZuZk9p1ydpUC6tRal7vUfve60F7a6qn/uNwUdIn2G2s+x/aP3S47lC7K0qik+F/h/fp852qlMW1HsiGs6VX/T253rmv1ZuKzx21qKUrwC1p0aJpkFadOqXZCOG8x+L0nq8O+Xjh5c9nX3QCQiKsK3vNlb3BH62kr/AHiOnsecBgMIwiC0IUwgRpiyNYitCRimAojBCDWGIvnDGYB5l7wUHJA9YInk/aZ61ze1LZqlRKdMDdCMR85B37raqUCvZ0mrLrvmnru+UU21BVGEO7/GcP2cvSl0ljtFtScUbnhvH6JPn/Gequti0rlHrW7LSuceIDAfo2Jx803z9a6YufVcmpWNQ4wSfI8olmK6c/IH8f5RFSpUpVnoVUKVKRw6N3VB/GAaoqAkd/qdFE+bd/b1zB3aZXJxjroo/nFtVDAle9g8W0QTM1YM3dBuKi6eSJ6mY696DV7FQ19cDhb0RhE9T5fcI9+mvXtuauz71Snuvu/tKhwin8+vynNr3xrlmtB7w6eO5rHdpUz59cfM+kyXFXtq3ZVd29uQNLK1O7Roj67f2HrFO5uK4o7ibTuE8FCmu5a2/r9Kamee2umhxWX3mgfeNzxX933aCH6i/EfzmLpHt3N1bntnXxbQvdFT/wAacoTUmq3SrcMdqXg8NCkcUKHQw69VFqgV93aF6vhoU9KFD1mv8ZoqNId65pMC3xbSvRn/AGLEm4SlmrasyBtGva43qtX7C8ou4qmuxr3VRKzpoC2lCj6D4jE71TfDM7oanhqNrWcfVX4BNSOdo3qEMadJaiu/iAbNap9tvhE5BtvedqW1MeDJG6lPFNeinix8zOi7rTVqe6qqfFSVs/725npGeylpU2p7RE7pKUE3WONBn9w0nXx5/eMav619I2ZTNHZtrT+jSUfumkwgMKABjpBM9zyhMWYyCRClkQcQzBlQ5YYgAxgkBKIxYCxgkFied9qKPZ10uANHGPmJ6IcZw/bOm9TYp7Mlf0g3mXQgYI0PLlA8dc7QsCvZ161NWc4Kb2owdJ7L2W22b2kbW4dXuUXuuf26Dn9oc/PjPh21dj1rG5NU1ndHbuOOJ6HrOx7NbYrWtdKVV2p1EYOjnipHA/0kH1n2ut/e7T32jTU31uuF1wKi58J/CeQTaaXBUMz3NcaC2txoD1P9h1nbp7aW8p7rgK+O8umnn8uYnmtrL7td1BTvaez7KuN+saabzk+QPWePz+HNvyerw+X6+NPvrrRKN3WcO2qWFlq59SOA9PviKx3KS0to1vcqJ1XZ1lrVf7bcvzrKs97sajbKpe4WR/WX1wc1av3xmz0cEtsWgKacam0bsZLdVBnCcn1HaqNLctlS+xs6ybwWVsP0tX15x7o1O0AuiNl2B0S2pDNat0POKSvRou77Mb3m5zmttC48K+n9JlaqHZrla5dj476uv7qay86nT6lwWoi3po1lbHw29LWtW9fKK3gv+XRFO6Mm3pHCL1qPz9IhiKY07SmKnLjWrHqfhEGowpJ2dRVUDhb0zoOrtzPSakZtNNQH9KzK+DpUK4pp0ReZmd65JcU+6G8bnV29T+Ai6lRqx3nPAaAaYH4TnVtpqrFbfDMNN8jT0E65z1jV49Js3Yd7foDSp7lNv2r6D5D+U95sHZlrsizFtaqT8Tu3ic8yZ5L2Y29UrUxSq64wBPbWzrUQMDPVjEy4atrUeEEws6QGM6dYCTBMIwCZBRgS2MHMoeIawFjVkBLGCAIYgEIu7t0urWrQqeCopU9M84wHSXA+I7evP8O242zdqUgtvUA3agGqsDx9Mzy+1nuLK/NKse+neDD4ln1f/iv7NHa2zhf2yZuKAyQBqw/On3T5bRH+MbFak2t5ZDNM83Ty/PSQeg2TtJ7qyFWk3+ZoDOPpL5fnrOhWvKe0KYfcwrYxnUb4/tPCbAvmsr1GU90mekrZtbspSJFtdd+nr4W5gTNnVl4663NGoiV9qVvfLjJFOypaKuDjUCMrXtW87OhdAVMeCxt9Av2iJw7e4e3rM3aCij6O6qC2nlOjTciiAUajSqnIpprWrdSeQnh1j46evO+5aHY1XFJglw6cKFLu0aX2jzgmsXJq9otRl094IxTpfYHMxNVlpU+zrBVXiLamcKPttM1as9crv8BoqgYx6DlLInT2r7pbsmZS3GoxzUb/AORM1WqlGnv1mwoOBzz8vOZrq7p2w3VAar9DkD1nNY1a9TeqEsx/dOucpdHXN5UuTuDKU+S54+sbZWLVmGhxNWz9mNUIZ1+WJ6WzsQgAAnWRih2Rae7Y3cT2ezXbc1M41rb44idi17oGJ0jFdVX0hFszMraQw3WVnhmYJMHOZRM0iEwCZZMAmBqWNXpz4RSmGPSRDhrCihnHCEPQwGCFmLBkZsDjAVeMrUmRsEFTkEcRPju3tgvsr2jS8syBRqZLr0PHH7p9ZuiSNCJ5fbdoLhGWpn6pHIwPj22bUWe02NL9Wx30x14ielsQu0djmjvfpaOHTHGDtnZArXNGnVbdVSe9jxDynU2fY0bdKPZHdKDBI+IeRkHNSiSckEMca/wjUuCmRTLCoch6jHLnHXkJtamEqY0xrici+rUrerUZiRvN4F4k41nHy579unjvDmYBQzFVUanOgE51xtAsNy1YhRxqHifSZa9zVuW753aee6g4D+sdaWrVnAGkzM8b+QKFJqjdwZM7+zdl4wW1M0bN2aEA7onftLXhpOkidJtLTGNJ1qFvjlGUaGANJqp08TSdClOa6IwIKiMWaQ3PCGNYtYYhBCQyoJMrKGDITA3oG1ScDQ6w1x1iVb63KGrH6UIeCuOJljHnFhj9KQMfMQG56iA7acYJYjkItmznz5QFVuE5t3TzqRmdCofWZqwyNWhXjtq2YbO8OfHynIWo1u2KrYUab09je0N7e1Bnn7+2KZDAFTyMg4O0tqJRbdQh2PAAzzzu1aq1V9WY5M7l5sam+WoYUk5xM1HZdUMC8xWpOFWVoarDPCensLJVAwoitn2JGNJ6G0tcDVeESNLtbXGM41nToUMAacZKNIAjCjhpNFJcbuk0gqajQ+UaBygjRTjk0I84Fw1gDjjpGIOEqGDhC5QRwkJlZqEyiZRgkwIxi89ZGMDePnKjarnmIYYfRMyq31owMfpSDQGXmpl7y9YkMeZzJvHGdIDWdfOAzDOhgFiePD0gkk4zz4womMRU1HqYxj4jFnGVHIDMgzVUzkFROZe2gZT3Rr0nUycDvcTrAcFt7DDu6iB5C7tezBIGJmt6faPqNJ6yvatUAGV70yJZFNQqn5yNFWVsqgHBE6SKFVt0nP4QqSMFUFAJoxgucADhwhRIoDLjyhKcKvrCGRUQdOHzg57g9YRYOjesI6mBzaGPPzlBLGCLUafOGDCWjBxzkJgbwBlFhiVBExZMosMmAzDSBC0AtrKZtTiL3pUaQBCEqSQMxLI7wHSSSWijnB1MmTvL6SSSKok7vHiZTa5PLhjlJJIM/FVzzOsEqM1BroMiSSBW54O83eGusWaYBbVtM85ckjQ6Q0Gp4fhGsPFLkgTAJU88fjBHhH2hJJAIeI+kIcFkklQWdG9ZM6iSSEQsRwg75kklAkwWkkgLaBJJKP/Z" 
+                             alt="Filtro de Aceite BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Filtro de Aceite BMW S1000RR</h3>
+                        <p class="producto-descripcion">Filtro de aceite original de alto rendimiento para S1000RR.</p>
+                        <div class="producto-precio">$34.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw002">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Frenos -->
+                <div class="producto-card" data-categoria="frenos">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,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aKkbtBjieO8+Ws94L/4QuyALrgleWn9h9paOwNc/cB/mslsXuv2nXeAcP9HbxfVc0R6MaS4n2A6helEW001/sZ2UobOoeFS3nGDUqEQ6o6IkxoOTeHzWwIiKIiICIiAiIg0vvAwe/h6/AF1F1pEVMrmkxyLPmtZwdLxXU8pdFMm37ZaWEPbPO/XhouobRwNOvTdTqNzMdqJI0Mggi4IMGRyWCZ2XcNKrAZkubRDXESbHeIzQ52910XPPG3oabjtu4doy1KlSoczWk0abnnM3K4tqfqu0kcgFcQ19IupOpvABa5rb5PMG592bbovPlPqtgPd3hCZz1ukuaY4W3NU2b2BpYYvdQrVg6p5y/K/OJBucoM2iZteE4fBhRReCxuUQXGGtOYwS4QTo1wEboMdBMLedhbOFCkGwMxu6I1PD2VDAbFyVC95BJiwB1BJBJJvcz63WZVwx0CIi2CIiAiIgoYzDNqsfTeJa9pa4cw4QR8CuIYvBvw+IdhajjuENE3zthxpVNbZqYIJ0zM637stG7yuzVTEU2V8O3NWpWcywNWnM5QZG8128J6i0qVK5mxhzkObb7JvBJsWyLacuSmq5ZhhJYAQLH9YnhrLoN+aymMw5YGtqA0XCnmyPlhs0R0mba2g6hYjazcYRFChWqsiPEZQc8XILg3K3zSDJveeK5atq7SGkA10mHNAtNidOGlgRE6+ihjcTmyAm4a0D7I3Q7y3MtkzNlLsrA4172tfha4BzucX0KjBYF13uaA0WdY62VfCYJ2IezD08s1HtAIOaJkyCLABuYwOWtkuOqbdR7q9ming/FjexDi/7glrPYgF33luio4TDtpsbTYIaxoa0cgBACrLrAREVBERAREQEREBERAREQEREBERAREQEREBERAREQU30Wu1APqAVMxoFhYKZEECqNPB02mWsYDzDQD8QFXRAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERB/9k=" 
+                             alt="Pastillas de Freno BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Pastillas de Freno Delanteras BMW</h3>
+                        <p class="producto-descripcion">Pastillas de freno sinterizadas para mejor frenado en condiciones extremas.</p>
+                        <div class="producto-precio">$89.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw003">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="frenos">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Discos de Freno BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Discos de Freno Traseros BMW</h3>
+                        <p class="producto-descripcion">Discos flotantes de alta calidad para mejor disipación de calor.</p>
+                        <div class="producto-precio">$249.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw004">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Suspensión -->
+                <div class="producto-card" data-categoria="suspension">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAHEBAQERETFhUWGBgYFhcYFxcdEhoYHhgXGhoYFhYYHSgiGBslIxgWLT0tKSkrLi4uGSAzOjMuNystLisBCgoKDQ0NGhAQGCslHyU1LS0tLS8rLTU1ODctLTEtLS03Nys4Ny0tLS03NTUuKystLzYrLS8rKzA1NistNSstLf/AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAwEBAQEBAAAAAAAAAAAABQYHCAMEAQL/xAA8EAABAwIFAgQDBQYFBQAAAAABAAIDBBEFBhIhMUFRBxMiMkJhcRRSgZGhFSNigrHwFjOSwfEkJUOy0f/EABYBAQEBAAAAAAAAAAAAAAAAAAACAf/EABoRAQEBAAMBAAAAAAAAAAAAAAABEQIhMRL/2gAMAwEAAhEDEQA/ANxREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQVbOmZjgkYETNcr3iONt7AvI1HU7o1oI/Mccqsf4sxTA9MtbHEYSQHFmrUy/Gpr97fTcdlN5uwv7dsHiORkglhe72a7AWfz6SA38W77KExbDsTzQ1tO+mihYSDJN5rXttuCY2gk7gnbf6qbu9NmNKo6htWxr28Ef8heyjMLc2jAp+LD0E/E0AX/mHX8+9vlqc3UNNMyB87Q55sD8F+2vhUxOovxrg4XHC/UBERAREQEREBERAREQEREBERAREQEREBERARfHila2hYXE2sHEnsGtLnG3XYH8bLNKfGMZxlpqoXRRREkxscHElu9tbw69/oLfJZbIY1dFV8jZmOYYneY3TKwlrxt7ha+42PI363VoWj56uijrBZ7Qf6/moSuw4YOPOhIaGgl1z6SOoee39FY1mHjLmSXD4200V26hd7+w6W7k7/Tnsghsa8Soqkua0DXc+WHkCGPYgueTsXWJ3N/kCTZZbW1Dqp75N3scdPmPBDdR32F78X2N9uQouUXN97KWp5o6lg81xu0BrGtHtbf2xM+KRx5J45N+EG9+HeYmspKWKsrYHzSm0DBpD/LHpYCGgbnSeQObK+rlrK2MvytUiXyI3PGoN8w+lj3AC73gbloPG3u6LoHKePGrgpm1c1OKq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Zhzv2TiIvGdoZCSAATYAHo2/+kqdpZpck1RY+74JOttyPvN/jb1HUfgvhzhk8RQNY4udoF2S29Y+dhyALAjqB3AUbhmb420ctDiTXOfGAYXtsSfuaXcfMHgjZBslPM2oa17HBzXAFpHBB4IXoqbkXGqeOjjD5York6WukaHk/EdJO1z0/wCFcWnVuEH6qrmPDh/1AkuYZmnUT7WHSASbEEcXv367BWpOUHOmEZarcYe+npZhJECbuD3CDf4rEC1+wC3fLWEDA6WGmB1aG2Lu7uSfzUmGhvC/Uw0REQEREBERAREQEREBERAREQEREBERAREQEREHjV0zappa7r+nzWdYr4dQai50zi51wxoADWtG5tzvvtx/utLUdjVE6ra1zL62HU0XtfaxaSf7uAgwdmCHFquraXafLe5oZa5awPe0AC+4Gm36nlX7wnxKSGSegc/WyMB8ZJ4B5b8h1VYztgL6yuBphKJngamCKYaTa1/NaNO4tff691e/DjJb8siSWd4dNIADYkho59x5cVMl31Vs+cztd0RFSRERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERB//Z" 
+                             alt="Amortiguador BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Amortiguador Trasero BMW GS</h3>
+                        <p class="producto-descripcion">Amortiguador ajustable electrónicamente para aventura.</p>
+                        <div class="producto-precio">$899.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw005">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Electrónica -->
+                <div class="producto-card" data-categoria="electronica">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Batería BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Batería Litio BMW</h3>
+                        <p class="producto-descripcion">Batería de litio ultraligera para motos BMW.</p>
+                        <div class="producto-precio">$199.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw006">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Transmisión -->
+                <div class="producto-card" data-categoria="transmision">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Cadena BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Kit Cadena BMW R NineT</h3>
+                        <p class="producto-descripcion">Kit cadena O-ring con piñón y corona.</p>
+                        <div class="producto-precio">$149.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw007">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carrocería -->
+                <div class="producto-card" data-categoria="carroceria">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Espejo Retrovisor BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Espejo Retrovisor BMW Original</h3>
+                        <p class="producto-descripcion">Espejo retrovisor izquierdo.</p>
+                        <div class="producto-precio">$79.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw008">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bujías -->
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Bujías BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Bujías Iridium BMW</h3>
+                        <p class="producto-descripcion">Juego de 4 bujías iridium para mejor combustión.</p>
+                        <div class="producto-precio">$49.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw009">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filtro de Aire -->
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="data:image/jpeg;base64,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" 
+                             alt="Filtro de Aire BMW" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">BMW</div>
+                        <h3 class="producto-nombre">Filtro de Aire Deportivo BMW</h3>
+                        <p class="producto-descripcion">Filtro de aire de alto flujo para mejor rendimiento.</p>
+                        <div class="producto-precio">$64.99</div>
+                        <button class="btn-agregar-carrito" data-id="bmw010">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Productos Honda -->
+        <section class="marca-section" id="honda">
+            <h2 class="marca-title">
+                <i class="fas fa-motorcycle"></i>
+                Repuestos para Honda
+            </h2>
+            <div class="productos-grid">
+                
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Filtro de Aire Honda" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">HONDA</div>
+                        <h3 class="producto-nombre">Filtro de Aire Honda CBR600RR</h3>
+                        <p class="producto-descripcion">Filtro de aire deportivo de alto flujo para mejor rendimiento.</p>
+                        <div class="producto-precio">$45.99</div>
+                        <button class="btn-agregar-carrito" data-id="honda001">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="frenos">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Pastillas Honda" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">HONDA</div>
+                        <h3 class="producto-nombre">Pastillas de Freno Honda CB500</h3>
+                        <p class="producto-descripcion">Pastillas orgánicas para frenado suave y progresivo.</p>
+                        <div class="producto-precio">$39.99</div>
+                        <button class="btn-agregar-carrito" data-id="honda002">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="suspension">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Amortiguador Honda" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">HONDA</div>
+                        <h3 class="producto-nombre">Amortiguador Trasero Honda CBR1000RR</h3>
+                        <p class="producto-descripcion">Amortiguador deportivo ajustable en precarga y rebote.</p>
+                        <div class="producto-precio">$599.99</div>
+                        <button class="btn-agregar-carrito" data-id="honda003">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="transmision">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Kit Cadena Honda" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">HONDA</div>
+                        <h3 class="producto-nombre">Kit Cadena Honda Africa Twin</h3>
+                        <p class="producto-descripcion">Kit cadena X-ring resistente para aventura.</p>
+                        <div class="producto-precio">$129.99</div>
+                        <button class="btn-agregar-carrito" data-id="honda004">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="electronica">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Batería Honda" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">HONDA</div>
+                        <h3 class="producto-nombre">Batería GEL Honda</h3>
+                        <p class="producto-descripcion">Batería GEL de 12V para motos Honda.</p>
+                        <div class="producto-precio">$89.99</div>
+                        <button class="btn-agregar-carrito" data-id="honda005">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Bujías Honda" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">HONDA</div>
+                        <h3 class="producto-nombre">Bujías Honda CRF450L</h3>
+                        <p class="producto-descripcion">Bujías de platino para motos enduro Honda.</p>
+                        <div class="producto-precio">$29.99</div>
+                        <button class="btn-agregar-carrito" data-id="honda006">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Productos Yamaha -->
+        <section class="marca-section" id="yamaha">
+            <h2 class="marca-title">
+                <i class="fas fa-motorcycle"></i>
+                Repuestos para Yamaha
+            </h2>
+            <div class="productos-grid">
+                
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Bujías Yamaha" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">YAMAHA</div>
+                        <h3 class="producto-nombre">Bujías Iridium Yamaha R6</h3>
+                        <p class="producto-descripcion">Bujías iridium de alto rendimiento para R6.</p>
+                        <div class="producto-precio">$24.99</div>
+                        <button class="btn-agregar-carrito" data-id="yamaha001">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="suspension">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Horquilla Yamaha" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">YAMAHA</div>
+                        <h3 class="producto-nombre">Kit de Retenes Horquilla Yamaha MT-07</h3>
+                        <p class="producto-descripcion">Kit completo de retenes y aceite para horquilla.</p>
+                        <div class="producto-precio">$59.99</div>
+                        <button class="btn-agregar-carrito" data-id="yamaha002">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="frenos">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Discos Yamaha" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">YAMAHA</div>
+                        <h3 class="producto-nombre">Discos de Freno Yamaha R1</h3>
+                        <p class="producto-descripcion">Discos de freno wave para máxima disipación de calor.</p>
+                        <div class="producto-precio">$299.99</div>
+                        <button class="btn-agregar-carrito" data-id="yamaha003">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="transmision">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Cadena Yamaha" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">YAMAHA</div>
+                        <h3 class="producto-nombre">Kit Transmisión Yamaha MT-09</h3>
+                        <p class="producto-descripcion">Kit completo con cadena, piñón y corona.</p>
+                        <div class="producto-precio">$169.99</div>
+                        <button class="btn-agregar-carrito" data-id="yamaha004">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="electronica">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Regulador Yamaha" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">YAMAHA</div>
+                        <h3 class="producto-nombre">Regulador de Voltaje Yamaha</h3>
+                        <p class="producto-descripcion">Regulador de voltaje para sistema de carga.</p>
+                        <div class="producto-precio">$69.99</div>
+                        <button class="btn-agregar-carrito" data-id="yamaha005">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Productos Suzuki -->
+        <section class="marca-section" id="suzuki">
+            <h2 class="marca-title">
+                <i class="fas fa-motorcycle"></i>
+                Repuestos para Suzuki
+            </h2>
+            <div class="productos-grid">
+                
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Embrague Suzuki" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">SUZUKI</div>
+                        <h3 class="producto-nombre">Kit Embrague Suzuki GSX-R1000</h3>
+                        <p class="producto-descripcion">Kit de embrague deportivo para máxima tracción.</p>
+                        <div class="producto-precio">$179.99</div>
+                        <button class="btn-agregar-carrito" data-id="suzuki001">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="frenos">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Pastillas Suzuki" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">SUZUKI</div>
+                        <h3 class="producto-nombre">Pastillas Freno Suzuki Hayabusa</h3>
+                        <p class="producto-descripcion">Pastillas sinterizadas para alta velocidad.</p>
+                        <div class="producto-precio">$79.99</div>
+                        <button class="btn-agregar-carrito" data-id="suzuki002">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="suspension">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Suspensión Suzuki" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">SUZUKI</div>
+                        <h3 class="producto-nombre">Horquilla Suzuki GSX-S750</h3>
+                        <p class="producto-descripcion">Horquilla invertida para mejor estabilidad.</p>
+                        <div class="producto-precio">$449.99</div>
+                        <button class="btn-agregar-carrito" data-id="suzuki003">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="transmision">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Cadena Suzuki" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">SUZUKI</div>
+                        <h3 class="producto-nombre">Kit Cadena Suzuki V-Strom 650</h3>
+                        <p class="producto-descripcion">Kit cadena para motos adventure.</p>
+                        <div class="producto-precio">$119.99</div>
+                        <button class="btn-agregar-carrito" data-id="suzuki004">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Productos Kawasaki -->
+        <section class="marca-section" id="kawasaki">
+            <h2 class="marca-title">
+                <i class="fas fa-motorcycle"></i>
+                Repuestos para Kawasaki
+            </h2>
+            <div class="productos-grid">
+                
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Bujías Kawasaki" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">KAWASAKI</div>
+                        <h3 class="producto-nombre">Bujías Kawasaki Ninja ZX-10R</h3>
+                        <p class="producto-descripcion">Bujías de alto rendimiento para motos deportivas.</p>
+                        <div class="producto-precio">$34.99</div>
+                        <button class="btn-agregar-carrito" data-id="kawasaki001">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="transmision">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Cadena Kawasaki" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">KAWASAKI</div>
+                        <h3 class="producto-nombre">Kit Cadena Kawasaki H2</h3>
+                        <p class="producto-descripcion">Cadena de alta resistencia para superdeportivas.</p>
+                        <div class="producto-precio">$199.99</div>
+                        <button class="btn-agregar-carrito" data-id="kawasaki002">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="frenos">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Discos Kawasaki" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">KAWASAKI</div>
+                        <h3 class="producto-nombre">Discos Frenos Kawasaki Z900</h3>
+                        <p class="producto-descripcion">Discos perforados para mejor refrigeración.</p>
+                        <div class="producto-precio">$279.99</div>
+                        <button class="btn-agregar-carrito" data-id="kawasaki003">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="suspension">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Suspensión Kawasaki" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">KAWASAKI</div>
+                        <h3 class="producto-nombre">Amortiguador Kawasaki Versys 650</h3>
+                        <p class="producto-descripcion">Amortiguador para turismo y aventura.</p>
+                        <div class="producto-precio">$399.99</div>
+                        <button class="btn-agregar-carrito" data-id="kawasaki004">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Productos Ducati -->
+        <section class="marca-section" id="ducati">
+            <h2 class="marca-title">
+                <i class="fas fa-motorcycle"></i>
+                Repuestos para Ducati
+            </h2>
+            <div class="productos-grid">
+                
+                <div class="producto-card" data-categoria="frenos">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Discos Ducati" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">DUCATI</div>
+                        <h3 class="producto-nombre">Discos Frenos Ducati Panigale V4</h3>
+                        <p class="producto-descripcion">Discos Brembo de alto rendimiento para pista.</p>
+                        <div class="producto-precio">$399.99</div>
+                        <button class="btn-agregar-carrito" data-id="ducati001">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="suspension">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Suspensión Ducati" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">DUCATI</div>
+                        <h3 class="producto-nombre">Suspensión Öhlins Ducati</h3>
+                        <p class="producto-descripcion">Kit suspensión premium para Ducati Streetfighter.</p>
+                        <div class="producto-precio">$1299.99</div>
+                        <button class="btn-agregar-carrito" data-id="ducati002">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Embrague Ducati" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">DUCATI</div>
+                        <h3 class="producto-nombre">Kit Embrague Ducati Monster</h3>
+                        <p class="producto-descripcion">Kit embrague seco para motos naked.</p>
+                        <div class="producto-precio">$229.99</div>
+                        <button class="btn-agregar-carrito" data-id="ducati003">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="transmision">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Cadena Ducati" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">DUCATI</div>
+                        <h3 class="producto-nombre">Kit Cadena Ducati Multistrada</h3>
+                        <p class="producto-descripcion">Cadena reforzada para motos adventure.</p>
+                        <div class="producto-precio">$169.99</div>
+                        <button class="btn-agregar-carrito" data-id="ducati004">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Productos KTM -->
+        <section class="marca-section" id="ktm">
+            <h2 class="marca-title">
+                <i class="fas fa-motorcycle"></i>
+                Repuestos para KTM
+            </h2>
+            <div class="productos-grid">
+                
+                <div class="producto-card" data-categoria="motor">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Embrague KTM" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">KTM</div>
+                        <h3 class="producto-nombre">Kit Embrague KTM 450 EXC</h3>
+                        <p class="producto-descripcion">Kit embrague para enduro y motocross.</p>
+                        <div class="producto-precio">$149.99</div>
+                        <button class="btn-agregar-carrito" data-id="ktm001">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="suspension">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Suspensión KTM" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">KTM</div>
+                        <h3 class="producto-nombre">Horquilla WP KTM 1290</h3>
+                        <p class="producto-descripcion">Horquilla invertida WP para adventure.</p>
+                        <div class="producto-precio">$899.99</div>
+                        <button class="btn-agregar-carrito" data-id="ktm002">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="frenos">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Frenos KTM" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">KTM</div>
+                        <h3 class="producto-nombre">Pastillas Freno KTM 390 Duke</h3>
+                        <p class="producto-descripcion">Pastillas orgánicas para uso urbano.</p>
+                        <div class="producto-precio">$44.99</div>
+                        <button class="btn-agregar-carrito" data-id="ktm003">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="producto-card" data-categoria="transmision">
+                    <div class="producto-imagen-container">
+                        <img src="" 
+                             alt="Cadena KTM" 
+                             class="producto-imagen">
+                        <div class="producto-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-marca">KTM</div>
+                        <h3 class="producto-nombre">Kit Cadena KTM 690 Enduro</h3>
+                        <p class="producto-descripcion">Cadena reforzada para enduro extremo.</p>
+                        <div class="producto-precio">$139.99</div>
+                        <button class="btn-agregar-carrito" data-id="ktm004">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal para vista rápida -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-producto">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-content">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/particulasfondo.js"></script>
+    <script src="js/repuestos.js"></script>
+    <script src="js/cart-global.js"></script>
+    <script src="js/auth-check.js"></script>
+</body>
+
+
+</html>

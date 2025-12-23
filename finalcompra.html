@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizando Compra | RespuestosWeb</title>
+    <link rel="stylesheet" href="css/particulasfondo.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/navbar.css">
+
+    <link rel="stylesheet" href="css/facturafinal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+
+<body>
+    <!-- Contenedor Principal -->
+    <main class="final-compra-container">
+        <div class="final-compra-content">
+
+            <!-- Modal de procesamiento -->
+            <div class="modal-procesando active" id="modalProcesando">
+                <div class="modal-contenido">
+                    <div class="procesando-header">
+                        <h2><i class="fas fa-motorcycle"></i> Procesando tu Pedido</h2>
+                        <p>Por favor no cierres esta ventana...</p>
+                    </div>
+
+                    <div class="procesando-animacion">
+                        <div class="carretera">
+                            <div class="moto-animada" id="motoAnimada">
+                                <i class="fas fa-motorcycle"></i>
+                            </div>
+                            <div class="lineas-carretera"></div>
+                        </div>
+                        <div class="progreso-container">
+                            <div class="progreso-bar" id="progresoBar"></div>
+                        </div>
+                        <div class="progreso-texto" id="progresoTexto">Iniciando procesamiento...</div>
+                    </div>
+
+                    <div class="procesando-info">
+                        <p><i class="fas fa-sync-alt fa-spin"></i> Preparando tu factura...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de confirmación (se mostrará al final) -->
+            <div class="confirmacion-final" id="confirmacionFinal">
+                <div class="confirmacion-contenido">
+                    <div class="confirmacion-icono">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>¡Gracias por tu compra!</h2>
+                    <p>Tu pedido ha sido procesado exitosamente.</p>
+
+                    <div class="confirmacion-datos">
+                        <p><strong>Número de pedido:</strong> <span id="confNumeroPedido">PED-000000</span></p>
+                        <p><strong>Total pagado:</strong> <span id="confTotalPedido">$0.00</span></p>
+                        <p><strong>Fecha:</strong> <span id="confFechaPedido">--/--/----</span></p>
+                    </div>
+
+                    <div class="confirmacion-info">
+                        <p><i class="fas fa-file-download"></i> Se ha descargado una copia de tu factura</p>
+                        <p><i class="fas fa-envelope"></i> Los detalles han sido enviados a tu correo</p>
+                    </div>
+
+                    <div class="confirmacion-acciones">
+                        <button class="btn-confirmacion" id="btnVolverInicio">
+                            <i class="fas fa-home"></i> Volver a la página principal
+                        </button>
+                    </div>
+
+                    <div class="confirmacion-extra">
+                        <p><i class="fas fa-clock"></i> Tu pedido será enviado en 24-48 horas</p>
+                        <p><i class="fas fa-phone"></i> ¿Preguntas? +591 78570322</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/finalcompra.js"></script>
+    <script src="js/particulasfondo.js"></script>
+</body>
+
+</html>

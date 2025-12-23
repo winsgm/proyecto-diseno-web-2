@@ -1,0 +1,482 @@
+/* finalcompra.css - Estilos específicos para finalcompra.html */
+/* Transparentes para mostrar fondo de partículas */
+
+/* ============================================
+   CONTENEDORES PRINCIPALES - TRANSPARENTES
+============================================= */
+
+.final-compra-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.final-compra-content {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+}
+
+/* ============================================
+   MODAL DE PROCESAMIENTO - TRANSPARENTE
+============================================= */
+
+.modal-procesando {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparente */
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-procesando.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-contenido {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 90%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.procesando-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.procesando-header h2 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.procesando-header p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+/* ============================================
+   ANIMACIÓN DE LA MOTO - TRANSPARENTE
+============================================= */
+
+.procesando-animacion {
+    margin: 30px 0;
+}
+
+.carretera {
+    position: relative;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.2); /* Muy transparente */
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.moto-animada {
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2.5rem;
+    color: #e74c3c;
+    z-index: 2;
+    filter: drop-shadow(0 2px 4px rgba(231, 76, 60, 0.3));
+}
+
+@keyframes moverMoto {
+    0% {
+        left: -40px;
+        transform: translateY(-50%);
+    }
+    100% {
+        left: calc(100% + 40px);
+        transform: translateY(-50%);
+    }
+}
+
+.lineas-carretera {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: repeating-linear-gradient(
+        to right,
+        transparent,
+        transparent 15px,
+        rgba(241, 196, 15, 0.8) 15px,
+        rgba(241, 196, 15, 0.8) 30px
+    );
+    animation: moverLineas 1s linear infinite;
+}
+
+@keyframes moverLineas {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-30px);
+    }
+}
+
+/* ============================================
+   BARRA DE PROGRESO - TRANSPARENTE
+============================================= */
+
+.progreso-container {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progreso-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 3px;
+}
+
+.progreso-texto {
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    min-height: 20px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.procesando-info {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.procesando-info p {
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+/* ============================================
+   MODAL DE CONFIRMACIÓN - ESTILO TARJETAS DE REPUESTOS
+============================================= */
+
+.confirmacion-final {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    display: none;
+    animation: aparecer 0.5s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.confirmacion-final:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Icono */
+.confirmacion-icono {
+    font-size: 3.5rem;
+    color: #4ade80;
+    margin-bottom: 1.2rem;
+    filter: drop-shadow(0 3px 6px rgba(74, 222, 128, 0.3));
+    animation: latido 2s infinite;
+}
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Títulos */
+.confirmacion-contenido h2 {
+    color: #ffffff;
+    margin-bottom: 0.8rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.confirmacion-contenido > p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.1rem;
+    margin-bottom: 1.8rem;
+    line-height: 1.5;
+}
+
+/* Datos del pedido - Estilo como tarjetas de producto */
+.confirmacion-datos {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.confirmacion-datos p {
+    margin: 0.8rem 0;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.confirmacion-datos strong {
+    color: #667eea;
+    min-width: 130px;
+    font-weight: 600;
+}
+
+.confirmacion-datos span {
+    color: #4ade80;
+    font-weight: 600;
+    background: rgba(74, 222, 128, 0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+}
+
+/* Info adicional */
+.confirmacion-info {
+    background: rgba(52, 152, 219, 0.08);
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+    text-align: left;
+    border-radius: 8px;
+    border-left: 3px solid rgba(52, 152, 219, 0.5);
+}
+
+.confirmacion-info p {
+    margin: 0.6rem 0;
+    color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1rem;
+}
+
+.confirmacion-info i {
+    color: rgba(52, 152, 219, 0.9);
+    font-size: 1.1rem;
+    width: 20px;
+}
+
+/* Botón - Estilo como botón de repuestos */
+.btn-confirmacion {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    transition: all 0.3s ease;
+    margin: 1rem 0;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-confirmacion:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-confirmacion:active {
+    transform: translateY(0);
+}
+
+.confirmacion-acciones {
+    margin: 1.5rem 0;
+}
+
+/* Info extra */
+.confirmacion-extra {
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.confirmacion-extra p {
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.confirmacion-extra i {
+    color: rgba(96, 165, 250, 0.9);
+}
+
+/* ============================================
+   RESPONSIVE
+============================================= */
+
+@media (max-width: 768px) {
+    .final-compra-content {
+        padding: 0 15px;
+    }
+    
+    .modal-contenido {
+        padding: 25px 20px;
+    }
+    
+    .procesando-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .carretera {
+        height: 70px;
+    }
+    
+    .moto-animada {
+        font-size: 2rem;
+        left: -30px;
+    }
+    
+    .confirmacion-final {
+        padding: 1.5rem;
+    }
+    
+    .confirmacion-icono {
+        font-size: 3rem;
+    }
+    
+    .confirmacion-contenido h2 {
+        font-size: 1.5rem;
+    }
+    
+    .confirmacion-datos p {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+    
+    .confirmacion-datos strong {
+        min-width: auto;
+    }
+    
+    .btn-confirmacion {
+        padding: 0.9rem;
+        font-size: 1rem;
+    }
+    
+    .confirmacion-info p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .final-compra-container {
+        padding: 15px 10px;
+    }
+    
+    .modal-contenido {
+        padding: 20px 15px;
+    }
+    
+    .confirmacion-final {
+        padding: 1.2rem;
+    }
+    
+    .confirmacion-contenido h2 {
+        font-size: 1.3rem;
+    }
+    
+    .confirmacion-contenido > p {
+        font-size: 1rem;
+    }
+    
+    .confirmacion-datos,
+    .confirmacion-info {
+        padding: 1rem;
+    }
+    
+    .btn-confirmacion {
+        padding: 0.8rem;
+    }
+    
+    .confirmacion-extra p {
+        font-size: 0.85rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.3rem;
+    }
+}
+
+
+
+
+
+
